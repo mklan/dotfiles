@@ -1,0 +1,20 @@
+#%PAM-1.0
+#
+# PAM configuration for the swaylock screen locker: password OR fingerprint.
+#
+# Order matters: swaylock only starts PAM when you press Enter, so a
+# fingerprint-first stack makes every typed password wait out the fingerprint
+# timeout first ("password, then fingerprint"). Password-first instead:
+#   - type password + Enter → unlocks immediately, fingerprint never runs
+#   - fingerprint: press Enter (empty field) → touch the sensor → unlocks
+#   - either module failing falls through to the normal login chain
+#
+# Install: sudo install -m 644 swaylock.pam /etc/pam.d/swaylock
+# (this file replaces the stock 'auth include login'-only file shipped by
+# swaylock-effects; keep a copy here, package updates install .pacnew instead
+# of overwriting a modified file)
+#
+
+auth       sufficient   pam_unix.so try_first_pass nullok
+auth       sufficient   pam_fprintd.so max-tries=1 timeout=10
+auth       include      login

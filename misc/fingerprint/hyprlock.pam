@@ -1,0 +1,16 @@
+#%PAM-1.0
+#
+# PAM configuration for the hyprlock screen locker (password side).
+# Fingerprint is handled natively by hyprlock over fprintd D-Bus, in parallel
+# with the password field — PAM only ever sees the typed password. Keep the
+# password first so a typed password unlocks immediately instead of waiting
+# out the fingerprint timeout (see swaylock.pam for why order matters).
+#
+# Check what the hyprlock package shipped first (cat /etc/pam.d/hyprlock);
+# if it already works for password unlock, leave it alone. Otherwise install:
+# sudo install -m 644 hyprlock.pam /etc/pam.d/hyprlock
+#
+
+auth       sufficient   pam_unix.so try_first_pass nullok
+auth       sufficient   pam_fprintd.so max-tries=1 timeout=10
+auth       include      login
