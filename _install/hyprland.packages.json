@@ -26,7 +26,7 @@
   "cronie": "",
   "unarchiver": "universal archive util",
   "wlogout": "logout popup",
-  "swaylock-effects": "lock screen",
+  "hyprlock": "lock screen (fingerprint + password concurrently)",
   "pyprland": "",
   "hypridle": "idle management",
   "hyprshade": "color temp",
