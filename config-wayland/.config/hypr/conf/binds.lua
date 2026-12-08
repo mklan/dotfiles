@@ -59,8 +59,8 @@ hl.bind("SUPER+ALT + up",    hl.dsp.window.resize({ x = 0,   y = -40, relative =
 hl.bind("SUPER+ALT + down",  hl.dsp.window.resize({ x = 0,   y = 40,  relative = true }), { repeating = true })
 -- ── Mouse drag: move / resize ──────────────────────────────────────────────────
 
-hl.bind("SUPER + mouse:272", hl.dsp.window.drag({ action = "move" }),   { mouse = true })
-hl.bind("SUPER + mouse:273", hl.dsp.window.drag({ action = "resize" }), { mouse = true })
+hl.bind("SUPER + mouse:272", hl.dsp.window.drag(),   { mouse = true })
+hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- ── Workspace switching (smart multi-monitor swap with history) ───────────────
 
