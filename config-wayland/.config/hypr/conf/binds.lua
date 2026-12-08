@@ -111,6 +111,12 @@ hl.bind(HYPER .. " + XF86MonBrightnessDown", hl.dsp.exec_cmd("light -S 0.5"), { 
 
 hl.bind("SUPER + V", hl.dsp.exec_cmd("voxtype record start"))
 hl.bind("SUPER + V", hl.dsp.exec_cmd("voxtype record stop"), { release = true })
+-- Stop on SUPER release too: a release bind only matches while its mods are
+-- still held, so letting go of SUPER before V silently drops the stop above
+-- and the daemon records until max_duration_secs. `record stop` is a no-op
+-- when idle, so firing it on every SUPER release is harmless.
+hl.bind("SUPER + SUPER_L", hl.dsp.exec_cmd("voxtype record stop"), { release = true })
+hl.bind("SUPER + SUPER_R", hl.dsp.exec_cmd("voxtype record stop"), { release = true })
 
 -- ── Pypr / drop-term ───────────────────────────────────────────────────────────
 
