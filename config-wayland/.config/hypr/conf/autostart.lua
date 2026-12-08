@@ -46,3 +46,10 @@ end)
 hl.exec_cmd("setxkbmap de")
 hl.exec_cmd("~/.config/hypr/scripts/spawn_assistant.sh")
 hl.exec_cmd("/usr/bin/nmcli radio wifi on")
+
+-- OLED burn-in shader: hyprctl reload wipes the runtime screen_shader keyword,
+-- and hyprland.start above only runs at login – so every reload silently turned
+-- hyproled off until the next reboot/switch-theme. Re-assert it here (no -s:
+-- pure restore, rotation stays with the login/switch-theme paths). The wrapper
+-- respects the per-theme gating in hyproled.conf.
+hl.exec_cmd("~/.config/hypr/scripts/hyproled.sh -a 0:0:2880:45")
