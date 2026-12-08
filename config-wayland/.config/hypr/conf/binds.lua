@@ -35,19 +35,19 @@ hl.bind(HYPER .. " + O", hl.dsp.exec_cmd("hyprctl dispatch dpms off && sleep 1 &
 
 -- ── Focus movement (cursor position mirrored into the target window) ──────────
 
-local focus_mirror = require("focus-mirror").focus
+local focus_mirror = require("focus-mirror")
 
-hl.bind(HYPER .. " + left",  function() focus_mirror("l") end)
-hl.bind(HYPER .. " + right", function() focus_mirror("r") end)
-hl.bind(HYPER .. " + up",    function() focus_mirror("u") end)
-hl.bind(HYPER .. " + down",  function() focus_mirror("d") end)
+hl.bind(HYPER .. " + left",  function() focus_mirror.focus("l") end)
+hl.bind(HYPER .. " + right", function() focus_mirror.focus("r") end)
+hl.bind(HYPER .. " + up",    function() focus_mirror.focus("u") end)
+hl.bind(HYPER .. " + down",  function() focus_mirror.focus("d") end)
 
--- ── Window movement ────────────────────────────────────────────────────────────
+-- ── Window movement (cursor keeps its relative position in the moved window)
 
-hl.bind("CTRL+SUPER + left",  hl.dsp.window.move({ direction = "l" }))
-hl.bind("CTRL+SUPER + right", hl.dsp.window.move({ direction = "r" }))
-hl.bind("CTRL+SUPER + up",    hl.dsp.window.move({ direction = "u" }))
-hl.bind("CTRL+SUPER + down",  hl.dsp.window.move({ direction = "d" }))
+hl.bind("CTRL+SUPER + left",  function() focus_mirror.move("l") end)
+hl.bind("CTRL+SUPER + right", function() focus_mirror.move("r") end)
+hl.bind("CTRL+SUPER + up",    function() focus_mirror.move("u") end)
+hl.bind("CTRL+SUPER + down",  function() focus_mirror.move("d") end)
 
 -- ── Window resizing (native dispatcher)
 

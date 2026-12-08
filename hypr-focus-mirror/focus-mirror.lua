@@ -8,7 +8,8 @@
 -- half keeps its position. The perpendicular axis always keeps position.
 --
 -- Requires the Hyprland Lua config (0.56+): uses hl.get_active_window(),
--- hl.get_cursor_pos(), hl.dsp.focus() and hl.dsp.cursor.move().
+-- hl.get_cursor_pos(), hl.dsp.focus(), hl.dsp.window.move() and
+-- hl.dsp.cursor.move().
 --
 -- Usage (in your hyprland.lua or a required module):
 --
@@ -67,6 +68,32 @@ function M.focus(direction)
     local rx, ry = rel_pos(rect(old), cur)
     rx = map_axis(rx, direction, "l", "r")
     ry = map_axis(ry, direction, "u", "d")
+    local nr = rect(new)
+    move_cursor(nr.x + rx * nr.w, nr.y + ry * nr.h)
+end
+
+-- Move the focused window ("l" | "r" | "u" | "d"), keeping the cursor's
+-- relative position inside it. The same window travels (it swaps with the
+-- neighbor), so unlike focus() the fractions are kept exactly – no mirror
+-- reflection. The cursor is left alone when it started outside the window.
+function M.move(direction)
+    local old = hl.get_active_window()
+    if not old then
+        hl.dispatch(hl.dsp.window.move({ direction = direction }))
+        return
+    end
+    local cur = hl.get_cursor_pos()
+    local r = rect(old)
+    local inside = cur.x >= r.x and cur.x < r.x + r.w
+               and cur.y >= r.y and cur.y < r.y + r.h
+    local rx, ry
+    if inside then rx, ry = rel_pos(r, cur) end
+
+    hl.dispatch(hl.dsp.window.move({ direction = direction }))
+
+    if not inside then return end
+    local new = hl.get_active_window()
+    if not new or new.address ~= old.address then return end
     local nr = rect(new)
     move_cursor(nr.x + rx * nr.w, nr.y + ry * nr.h)
 end
