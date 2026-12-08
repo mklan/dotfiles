@@ -57,6 +57,10 @@ QtObject {
     readonly property color warningOrange: wal.colors.color11 || "#d9bb80" // amber/orange – cpu temp ≥ 55°C (everforest color11)
     readonly property color color8:     wal.colors.color8  || "#868d80"
 
+    // Recording indicator (voxtype dot) – the pywal-injected everforest red
+    // (wal color1), same source as Theme.warning so it follows switch-theme.sh.
+    readonly property color recording:  wal.colors.color1 || "#ff9c9e"
+
     // Muted secondary text (hover details, timestamps): blend the foreground
     // over the background so it stays legible in BOTH themes. The old
     // Qt.lighter(Theme.disabled, 1.25) washed light-theme text out to near-white.

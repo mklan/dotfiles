@@ -7,6 +7,7 @@ Clock 1.0 Clock.qml
 Hardware 1.0 Hardware.qml
 Network 1.0 Network.qml
 PowerMenu 1.0 PowerMenu.qml
+Recording 1.0 Recording.qml
 Todo 1.0 Todo.qml
 Weather 1.0 Weather.qml
 Workspaces 1.0 Workspaces.qml

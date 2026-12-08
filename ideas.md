@@ -1,0 +1,1 @@
+- create more screenshots of bar. how can i make screenshot while hovering an element and having a popup showing.

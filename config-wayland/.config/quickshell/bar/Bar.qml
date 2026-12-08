@@ -55,6 +55,14 @@ PanelWindow {
                 x: centerClock.x + centerClock.width
                 anchors.verticalCenter: parent.verticalCenter
             }
+            // Voxtype recording dot – pops up right of the weather while the
+            // push-to-talk key is held. Deliberately NOT part of the clock's
+            // centering math above: HH:mm must never move, the dot overlays.
+            Recording {
+                id: centerRecording
+                x: centerWeather.x + centerWeather.width + 2
+                anchors.verticalCenter: parent.verticalCenter
+            }
         }
 
         // ── Right ─────────────────────────────────────────────
