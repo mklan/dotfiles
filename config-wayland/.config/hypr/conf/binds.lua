@@ -33,12 +33,14 @@ hl.bind(HYPER .. " + M",     hl.dsp.exec_cmd(CONFIG .. "/scripts/set_gap.sh 2"),
 
 hl.bind(HYPER .. " + O", hl.dsp.exec_cmd("hyprctl dispatch dpms off && sleep 1 && hyprctl dispatch dpms on"))
 
--- ── Focus movement ─────────────────────────────────────────────────────────────
+-- ── Focus movement (cursor position mirrored into the target window) ──────────
 
-hl.bind(HYPER .. " + left",  hl.dsp.focus({ direction = "l" }))
-hl.bind(HYPER .. " + right", hl.dsp.focus({ direction = "r" }))
-hl.bind(HYPER .. " + up",    hl.dsp.focus({ direction = "u" }))
-hl.bind(HYPER .. " + down",  hl.dsp.focus({ direction = "d" }))
+local focus_mirror = require("focus-mirror").focus
+
+hl.bind(HYPER .. " + left",  function() focus_mirror("l") end)
+hl.bind(HYPER .. " + right", function() focus_mirror("r") end)
+hl.bind(HYPER .. " + up",    function() focus_mirror("u") end)
+hl.bind(HYPER .. " + down",  function() focus_mirror("d") end)
 
 -- ── Window movement ────────────────────────────────────────────────────────────
 
